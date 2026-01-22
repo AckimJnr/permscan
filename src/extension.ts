@@ -104,7 +104,8 @@ export function activate(context: vscode.ExtensionContext) {
                 const outputChannel = vscode.window.createOutputChannel("Permission Scanner");
                 outputChannel.clear();
                 outputChannel.appendLine("Found Permissions:\n");
-                permissions.forEach(perm => outputChannel.appendLine(`- ${perm}`));
+                const sortedPermissions = Array.from(permissions).sort();
+                sortedPermissions.forEach(perm => outputChannel.appendLine(`- ${perm}`));
                 outputChannel.show();
                 vscode.window.showInformationMessage(`Scan complete. Found ${permissions.size} unique permissions.`);
             } else {
@@ -119,4 +120,4 @@ export function activate(context: vscode.ExtensionContext) {
 /**
  * Deactivates the extension.
  */
-export function deactivate() {}
+export function deactivate() { }
